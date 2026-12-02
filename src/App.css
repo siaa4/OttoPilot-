@@ -274,7 +274,30 @@ body {
   position: relative;
   z-index: 2;
   cursor: grab;
+
+  /*globe expansion*/
+  overflow: visible;
 }
+
+ /*soften edges of globe area*/
+ .globe-click-area canvas{
+   -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    black 48%,
+    rgba(0,0,0,0.95) 58%,
+    rgba(0,0,0,0.65) 70%,
+    rgba(0,0,0,0.2%) 82%,
+    transparent 95%
+  );
+  mask-image: radial-gradient(
+    ellipse at center,
+    black 48%,
+    rgba(0,0,0,1) 58%,
+    rgba(0,0,0,0) 70%,
+    rgba(0,0,0,0.2)82%,
+        transparent 95%
+  );
+ }
 
 .globe-instruction {
   color: #aebbd0;

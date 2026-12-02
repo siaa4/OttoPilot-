@@ -11,8 +11,13 @@ function App() {
   const [selectedLocation, setSelectedLocation] = useState(null)
   const [isExploring, setIsExploring] = useState(false)
   const [selectedInterest, setSelectedInterest] = useState('')
+  const [isZoomedOut, setIsZoomedOut] = useState(false)
 
-  
+
+  function handleGlobeZoomOut(view){
+    setIsZoomedOut(view.altitude > 2.5)
+  }
+
 const destinations = [
   { name: 'Paris', lat: 48.8566, lng: 2.3522 },
   { name: 'Tokyo', lat: 35.6762, lng: 139.6503 },
@@ -193,10 +198,18 @@ const destinations = [
               ref={globeRef}
               globeImageUrl="//unpkg.com/three-globe/example/img/earth-blue-marble.jpg"
               backgroundColor="rgba(0,0,0,0)"
+
+              //Atmospheric glow surroning globe 
+
+              showAtmosphere ={true}
+              atmosphereColor='#9eb0e4'
+              atmosphereAltitude={0.18}
+              onZoom={handleGlobeZoomOut}
+
               pointsData={destinations}
               pointLat="lat"
               pointLng="lng"
-              pointColor={() => '#f4a261'}
+              pointColor={() => '#c82525'}
               pointRadius={0.4}
               pointAltitude={0.02}
               onPointClick={selectDestination}
@@ -217,7 +230,7 @@ const destinations = [
       {/* FULL SCREEN GLOBE EXPLORER */}
       {isExploring && (
         <div className="explorer-overlay">
-
+         onZoom={handleGlobeZoomOut}
           <button
             className="back-button"
             onClick={closeExplorer}
@@ -254,6 +267,12 @@ const destinations = [
             />
           </div>
 
+          <div
+  className={`globe-click-area ${
+    isZoomedOut ? 'zoomed-out' : ''
+  }`}
+>
+      </div>  
           <div className="explorer-search">
             <input
               type="text"
@@ -282,7 +301,7 @@ const destinations = [
       )}
 
     </div>
-  )
+    )
 }
 
 export default App
